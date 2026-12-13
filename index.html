@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIjQwLURheSBGYXQgTG9zcyBUcmFja2VyIiwgInNob3J0X25hbWUiOiAiRmF0IExvc3MgNDBEIiwgImRlc2NyaXB0aW9uIjogIjQwLWRheSBmYXQgbG9zcyBhbmQgZml0bmVzcyB0cmFja2VyICg4Mi4wIGtnIHRvIDc1LjAga2cpIHdpdGggc2luZ2xlIGRhaWx5IHdhbGsgKCsyNTAgc3RlcHMvZGF5KS4iLCAic3RhcnRfdXJsIjogIi4vIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwODBiMTAiLCAidGhlbWVfY29sb3IiOiAiIzA4MGIxMCIsICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdC1wcmltYXJ5IiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQXhPVElnTVRreUlqNDhjbVZqZENCM2FXUjBhRDBpTVRreUlpQm9aV2xuYUhROUlqRTVNaUlnY25nOUlqUXdJaUJtYVd4c1BTSWpNVEV4TmpJeElpOCtQR05wY21Oc1pTQmplRDBpT1RZaUlHTjVQU0k1TmlJZ2NqMGlOaklpSUdacGJHdzlJbTV2Ym1VaUlITjBjbTlyWlQwaUkyWTVOek14TmlJZ2MzUnliMnRsTFhkcFpIUm9QU0l4TkNJdlBqeHdZWFJvSUdROUlrMDVOaUExTW5ZME5Hd3pNQ0F4T0NJZ1ptbHNiRDBpYm05dVpTSWdjM1J5YjJ0bFBTSWpNVEJpT1RneElpQnpkSEp2YTJVdGQybGtkR2c5SWpFeUlpQnpkSEp2YTJVdGJHbHVaV05oY0QwaWNtOTFibVFpTHo0OEwzTjJaejQ9IiwgInNpemVzIjogIjE5MngxOTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn1dfQ==">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQwIiBmaWxsPSIjMTExNjIxIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y5NzMxNiIgc3Ryb2tlLXdpZHRoPSIxNCIvPjxwYXRoIGQ9Ik05NiA1MnY0NGwzMCAxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTBiOTgxIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=">
+<meta name="theme-color" content="#080b10">
+<meta name="mobile-web-app-capable" content="yes">
+<title>40-Day Fat Loss Tracker (82.0 kg → 75.0 kg)</title>
+<style>
+  :root {
+    --bg: #080b10;
+    --panel: #111621;
+    --panel-2: #171f2e;
+    --panel-3: #1d273a;
+    --border: #273246;
+    --text: #f3f6fb;
+    --muted: #9aa7bd;
+    --orange: #f97316;
+    --blue: #38bdf8;
+    --green: #10b981;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    padding: 14px 14px 136px 14px;
+    max-width: 1040px;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  h1 { font-size: 1.24rem; font-weight: 800; }
+  h2 { font-size: 1.02rem; font-weight: 800; }
+  .sub { font-size: 0.81rem; color: var(--muted); }
+
+  .pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    background: rgba(249, 115, 22, 0.16);
+    color: #fdba74;
+    border: 1px solid rgba(249, 115, 22, 0.35);
+  }
+  .pill.blue {
+    background: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+  .pill.green {
+    background: rgba(16, 185, 129, 0.14);
+    color: #6ee7b7;
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+
+  button, select, input {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-size: 0.81rem;
+    font-weight: 600;
+  }
+  button { font-weight: 700; cursor: pointer; transition: 0.14s ease; }
+  button:hover, select:hover { border-color: var(--muted); background: #232d42; }
+  button.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  button.small { padding: 5px 9px; font-size: 0.75rem; }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--panel-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange), var(--green));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .field-box { display: flex; flex-direction: column; gap: 4px; }
+  .field-label { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+
+  .cal-months {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .cal-dow { text-align: center; font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+  .cal-day {
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    border-radius: 8px;
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 0.74rem;
+    cursor: pointer;
+  }
+  .cal-day.empty {
+    background: transparent;
+    border-color: transparent;
+    cursor: default;
+    color: #4b5563;
+  }
+  .cal-day.selected { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+  .cal-day.done { border-color: var(--green); background: rgba(16, 185, 129, 0.14); }
+  .cal-tag { display: block; font-size: 0.65rem; color: #93c5fd; margin-top: 2px; }
+
+  .task-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    margin-top: 8px;
+  }
+  .task-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .task-title { font-weight: 700; font-size: 0.89rem; }
+  .task-title.done { text-decoration: line-through; color: var(--muted); }
+  .task-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+  .sub-list {
+    margin-top: 9px;
+    background: var(--panel-3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    display: none;
+  }
+  .sub-list.open { display: block; }
+  .sub-step {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    font-size: 0.78rem;
+  }
+  .sub-step:last-child { border-bottom: none; }
+  .sub-dur { font-weight: 700; color: #7dd3fc; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .timer-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    margin-top: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .timer-card.alert-flash {
+    border-color: var(--green);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+  }
+  .timer-readout {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #fbbf24;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-val { font-size: 1.15rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+  .chart-wrap {
+    background: #0c111a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 10px;
+  }
+  #weightChartCanvas {
+    width: 100%;
+    height: 185px;
+    display: block;
+  }
+
+  .weight-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin-top: 6px;
+    font-size: 0.79rem;
+  }
+
+  /* Clean Docked Bottom Bar */
+  #bottomBar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    background: rgba(11, 15, 23, 0.98);
+    backdrop-filter: blur(10px);
+    border-top: 2px solid var(--orange);
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.75);
+    padding: 10px 14px;
+  }
+  .bottom-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  @media (max-width: 720px) {
+    body { padding-bottom: 162px; }
+  }
+  .cap-status { font-size: 0.9rem; font-weight: 800; color: #fff; }
+  .cap-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+  .bottom-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+</style>
+</head>
+<body>
+
+  <!-- Header & Tier / Navigation Controls -->
+  <div class="card">
+    <div class="top-row">
+      <div>
+        <div class="row" style="margin-bottom:4px;">
+          <span class="pill" id="dayBadge">Day 1 of 40</span>
+          <span class="pill blue" id="rampBadge">+250 Steps / Day · Intermediate</span>
+          <span class="pill" id="loadBadge">4 sets · 35–45s rest · 5,000 steps</span>
+          <span class="pill green" id="cutBadge">Cut: -7.0 kg</span>
+        </div>
+        <h1 id="dayTitle">Rest day (Intermediate): single walk (5,000 steps) &amp; mobility</h1>
+        <div class="sub" id="daySubline">Sunday, 13 Dec 2026, week 1 · 1,650 kcal · 155 g protein · Single walk: 5,000 steps</div>
+      </div>
+      <div class="sub" id="targetRangeLabel" style="font-weight:700; color:var(--text);">Target: 82.0 kg → 75.0 kg (-7.0 kg)</div>
+    </div>
+
+    <div class="row" style="margin-top:10px;">
+      <button id="tierBeginner" onclick="setTier('Beginner')">Beginner</button>
+      <button id="tierIntermediate" class="active" onclick="setTier('Intermediate')">Intermediate (Hard)</button>
+      <button id="tierAdvance" onclick="setTier('Advance')">Advance (Brutal)</button>
+    </div>
+
+    <div class="row" style="margin-top:10px; justify-content:space-between;">
+      <div class="sub" id="todayProgressText">Today's progress: 0%</div>
+      <div class="sub" id="nextUpText" style="color:#fdba74; font-weight:700;">Next: Single walk — 5,000 steps</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+
+    <div class="row" style="margin-top:12px;">
+      <button class="small" onclick="stepDay(-1)">← Previous day</button>
+      <button class="small" onclick="selectDay(0)">Go to Day 1</button>
+      <button class="small" onclick="jumpToToday()">Jump to today's date</button>
+      <button class="small" onclick="stepDay(1)">Next day →</button>
+    </div>
+    <div class="sub" id="dateStatusNote" style="margin-top:6px; color:#93c5fd;"></div>
+  </div>
+
+  <!-- Calendar Roadmap -->
+  <div class="card">
+    <div class="top-row">
+      <h2>Calendar (40-Day Roadmap)</h2>
+      <span class="sub" id="calendarRangeLabel">Dec 2026 – Jan 2027</span>
+    </div>
+    <div class="cal-months" id="calendarBox"></div>
+    <div class="sub" style="margin-top:8px;">A &amp; B = lifting days · Cardio = conditioning · Rest = active recovery. Every day includes a single walk starting at 5,000 steps on Day 1 and increasing by +250 steps every single day (no brisk walk, no stacked workouts).</div>
+  </div>
+
+  <!-- Do Today Checklist + Sub-Lists + Interval Timer -->
+  <div class="card">
+    <div class="top-row">
+      <h2 id="doTodayTitle">Do today</h2>
+      <span class="sub" id="doTodaySubtitle">Intermediate · 7.0 kg cut</span>
+    </div>
+
+    <div id="tasksBox"></div>
+
+    <div class="timer-card" id="timerCardBox">
+      <div class="top-row">
+        <div>
+          <div style="font-weight:800; font-size:0.9rem;">Rest &amp; Interval Timer</div>
+          <div class="sub" id="timerStatusText">Strict rest keeps training density high · Audio + visual alert on finish</div>
+        </div>
+        <div class="row">
+          <span class="timer-readout" id="intervalClock">00:40</span>
+          <button class="small" onclick="setIntervalPreset(30)">30s</button>
+          <button class="small" onclick="setIntervalPreset(40)">40s</button>
+          <button class="small" onclick="setIntervalPreset(60)">60s</button>
+          <button class="active small" onclick="toggleIntervalTimer()" id="intervalStartBtn">Start</button>
+          <button class="small" onclick="resetIntervalTimer()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Water, Steps & Weight Progress -->
+  <div class="grid-2">
+    <div class="card">
+      <h2>Water &amp; Daily Steps</h2>
+      <div class="grid-2" style="margin-top:10px; gap:10px;">
+        <div class="stat-box">
+          <div class="sub">Water (1 glass = 250 ml, goal 14)</div>
+          <div class="row" style="margin-top:6px;">
+            <button class="small" onclick="changeWater(-1)">-</button>
+            <div class="stat-val" id="waterGlassesVal">0</div>
+            <button class="small" onclick="changeWater(1)">+</button>
+            <span class="sub" id="waterMlVal">(0 ml)</span>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="sub" id="stepsHeaderVal">Steps today: 0 / 5,000</div>
+          <div class="row" style="margin-top:6px;">
+            <input type="number" id="stepsInput" placeholder="Enter steps" style="width:115px; padding:5px 8px;" onchange="setStepsFromInput()">
+            <button class="small" onclick="addSteps(2500)">+2,500</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-box" style="margin-top:10px;">
+        <div style="font-weight:800; font-size:0.84rem; color:#93c5fd;">Nutrition &amp; Cut Target (1,650 kcal · 155 g protein)</div>
+        <div class="sub" id="nutritionGuidanceBox" style="margin-top:4px; line-height:1.45;">
+          • Prioritize 155 g protein daily + fiber + hydrated chia seeds to stay full on 1,650 kcal.<br>
+          • Pair your single daily walk with strict tempo sets and 7–8 hours of sleep.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top-row">
+        <h2 id="weightHeading">Weight Progress (82.0 kg → 75.0 kg)</h2>
+        <span class="sub" id="planTargetDayVal">Plan target Day 1: 82.0 kg</span>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="weightChartCanvas"></canvas>
+        <div class="sub" style="margin-top:4px;">Dashed blue line = target trajectory. Red line = your logged morning weigh-ins.</div>
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <input type="number" id="weighInInput" step="0.1" placeholder="Day 1 kg" style="max-width:115px;" aria-label="Morning weight kg">
+        <button class="active small" onclick="saveWeighIn()">Save weight</button>
+        <span class="sub" id="latestWeightSummary">Latest: 82.0 kg (0.0 kg cut)</span>
+      </div>
+      <div id="weighInHistoryBox" style="margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <!-- Missed a day? Restart + Setup / Targets -->
+  <div class="card">
+    <h2>Missed a day? Restart</h2>
+    <div class="sub" style="margin-top:4px;">One missed day does not ruin the cut. Carry on the next day without starving yourself. To start a fresh 40-day cycle from your latest weight, restart below.</div>
+    <div class="row" style="margin-top:10px;">
+      <button class="small" onclick="restartCycle('today')">Restart from today</button>
+      <button class="small" onclick="restartCycle('tomorrow')">Restart from tomorrow</button>
+      <button class="small" onclick="resetAllData()">Reset all data</button>
+    </div>
+
+    <div class="grid-3">
+      <div class="field-box">
+        <span class="field-label">Start date (MM/DD/YYYY)</span>
+        <input type="text" id="startDateInput" value="12/13/2026" onchange="updateSettings()">
+      </div>
+      <div class="field-box">
+        <span class="field-label">Diet track</span>
+        <select id="dietSelect" onchange="updateSettings()">
+          <option value="Non-veg" selected>Non-veg</option>
+          <option value="High-protein veg">High-protein veg</option>
+          <option value="Balanced budget">Balanced budget</option>
+        </select>
+      </div>
+      <div class="field-box">
+        <span class="field-label">Training Level</span>
+        <select id="levelSelect" onchange="setTier(this.value)">
+          <option value="Beginner">Beginner (3 sets · 60s rest)</option>
+          <option value="Intermediate" selected>Intermediate (4 sets · 35-45s rest · Hard)</option>
+          <option value="Advance">Advance (5 sets · 25-35s rest · Brutal)</option>
+        </select>
+      </div>
+      <div class="field-box">
+        <span class="field-label">Daily Walk Progression</span>
+        <select id="difficultyModeSelect" onchange="updateSettings()">
+          <option value="Harder every single day" selected>+250 steps every single day (from 5,000)</option>
+          <option value="Weekly progressive ramp">Weekly progressive ramp (+1,750/wk)</option>
+        </select>
+      </div>
+      <div class="field-box">
+        <span class="field-label">Start weight (kg)</span>
+        <input type="number" id="startWtInput" step="0.1" value="82" onchange="updateSettings()">
+      </div>
+      <div class="field-box">
+        <span class="field-label">Goal weight (kg)</span>
+        <input type="number" id="goalWtInput" step="0.1" value="75" onchange="updateSettings()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Docked Bottom Bar -->
+  <div id="bottomBar" role="region" aria-label="Cap v16 Controls">
+    <div class="bottom-inner">
+      <div>
+        <div class="cap-status" id="capBarStatus">Cap · Day 1 (Intermediate) — Cap v16 online (5,000 steps · +250/day)</div>
+        <div class="cap-sub">Single daily walk starting at 5,000 steps + 250 steps/day · expandable instructions &amp; live interval timer.</div>
+      </div>
+      <div class="bottom-actions">
+        <button class="small" onclick="expandAllRoutines(true)">Expand all</button>
+        <button class="small" onclick="expandAllRoutines(false)">Collapse all</button>
+        <button class="active small" onclick="toggleIntervalTimer()" id="openCapBtn">⚡ Open Cap</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const TIER_META = {
+  Beginner: {
+    label: "Beginner",
+    baseBadge: "3 sets · 60s rest",
+    sets: 3,
+    rest: "60s",
+    mult: 0.85,
+    challengeMult: 0.75
+  },
+  Intermediate: {
+    label: "Intermediate",
+    baseBadge: "4 sets · 35–45s rest",
+    sets: 4,
+    rest: "35–45s",
+    mult: 1.0,
+    challengeMult: 1.0
+  },
+  Advance: {
+    label: "Advance",
+    baseBadge: "5 sets · 25–35s rest",
+    sets: 5,
+    rest: "25–35s",
+    mult: 1.2,
+    challengeMult: 1.25
+  }
+};
+
+const DIET_NOTES = {
+  "Non-veg": "• Prioritize 155 g protein daily (eggs, chicken breast, fish, Greek yogurt/curd) + fiber + hydrated chia seeds on 1,650 kcal.<br>• Pair your single daily walk with strict tempo sets and 7–8 hours of sleep.",
+  "High-protein veg": "• Prioritize 155 g protein daily (paneer/tofu, lentils, chickpeas, soy chunks, whey/curd) + hydrated chia seeds on 1,650 kcal.<br>• Pair your single daily walk with strict tempo sets and 7–8 hours of sleep.",
+  "Balanced budget": "• Prioritize 155 g protein daily using cost-effective staples (eggs, dal/lentils, seasonal vegetables, rice/roti portions, chia seeds) on 1,650 kcal.<br>• Pair your single daily walk with strict tempo sets and 7–8 hours of sleep."
+};
+
+function parseStartDate(str) {
+  const parts = (str || "12/13/2026").trim().split(/[\/\-]/);
+  if (parts.length === 3) {
+    const m = parseInt(parts[0], 10) - 1;
+    const d = parseInt(parts[1], 10);
+    const y = parseInt(parts[2], 10);
+    const dt = new Date(y, m, d);
+    if (!isNaN(dt.getTime())) return dt;
+  }
+  return new Date(2026, 11, 13);
+}
+
+function getDailyWalkSteps(dayIdx, mode) {
+  return 5000 + dayIdx * 250;
+}
+
+function getRampFactor(dayIdx, mode) {
+  if (mode === "Weekly progressive ramp") {
+    const wk = Math.floor(dayIdx / 7);
+    return Number((1 + wk * 0.1).toFixed(2));
+  }
+  return Number((1 + dayIdx * 0.025).toFixed(2));
+}
+
+function scaledMin(baseMin, dayIdx, tierName, mode) {
+  const t = TIER_META[tierName] || TIER_META.Intermediate;
+  return Math.max(1, Math.round(baseMin * t.mult * getRampFactor(dayIdx, mode)));
+}
+
+function scaledReps(baseReps, dayIdx, tierName, mode) {
+  const t = TIER_META[tierName] || TIER_META.Intermediate;
+  return Math.max(1, Math.round(baseReps * t.challengeMult * getRampFactor(dayIdx, mode)));
+}
+
+function buildSingleWalkTask(id, dayIdx, tierName, mode) {
+  const t = TIER_META[tierName] || TIER_META.Intermediate;
+  const walkSteps = getDailyWalkSteps(dayIdx, mode);
+  const stepsLabel = walkSteps.toLocaleString();
+  const prevSteps = dayIdx > 0 ? getDailyWalkSteps(dayIdx - 1, mode).toLocaleString() : null;
+  return {
+    id,
+    title: `Walk — ${stepsLabel} steps (single walk)`,
+    subtitle: dayIdx === 0
+      ? `${t.label} · Day 1 start: ${stepsLabel} steps · single walk`
+      : `${t.label} · +250 steps over Day ${dayIdx} (${prevSteps} → ${stepsLabel} steps) · single walk`,
+    hasDropdown: true,
+    steps: [
+      { name: "1. Single steady walk — keep posture tall and breathing smooth", dur: `${stepsLabel} steps` },
+      { name: "2. Finish the full target step count in one walk", dur: `Day ${dayIdx + 1}` }
+    ]
+  };
+}
+
+function buildDayTasks(dayIdx, type, tierName, mode) {
+  const t = TIER_META[tierName] || TIER_META.Intermediate;
+  const walkSteps = getDailyWalkSteps(dayIdx, mode);
+  const stepsLabel = walkSteps.toLocaleString();
+  const pushups = scaledReps(20, dayIdx, tierName, mode);
+  const squats = scaledReps(35, dayIdx, tierName, mode);
+
+  if (dayIdx === 0) {
+    const mobMin = scaledMin(15, 0, tierName, mode);
+    const postMin = scaledMin(10, 0, tierName, mode);
+    return [
+      buildSingleWalkTask("d1_t1", 0, tierName, mode),
+      {
+        id: "d1_t2",
+        title: `Mobility & stretching, ${mobMin} min`,
+        subtitle: `${t.label} · Day 1 baseline · ${mobMin} min`,
+        hasDropdown: true,
+        steps: [
+          { name: "1. Hip flexor & 90/90 switches: chest tall, smooth breath", dur: `${Math.max(1, Math.round(mobMin / 3))} min` },
+          { name: "2. Thoracic opener & cat-camel: slow spinal waves", dur: `${Math.max(1, Math.round(mobMin / 3))} min` },
+          { name: "3. Calf & shoulder stretch: relax neck & jaw", dur: `${Math.max(1, mobMin - 2 * Math.max(1, Math.round(mobMin / 3)))} min` }
+        ]
+      },
+      {
+        id: "d1_t3",
+        title: `Day 1 challenge: ${pushups} push-ups + ${squats} squats`,
+        subtitle: `${t.label} · ${t.sets} sets · ${t.rest} rest`,
+        hasDropdown: true,
+        steps: [
+          { name: `1. Push-ups (${pushups} total): core braced, full elbow extension`, dur: `${t.sets} sets` },
+          { name: `2. Squats (${squats} total): knees track toes, steady tempo`, dur: `${t.sets} sets` }
+        ]
+      },
+      {
+        id: "d1_t4",
+        title: `Posture routine, ${postMin} min`,
+        subtitle: `${t.label} · Day 1 baseline · ${postMin} min`,
+        hasDropdown: true,
+        steps: [
+          { name: "1. Chin tucks & scapular retractions: draw shoulder blades back", dur: `${Math.max(1, Math.round(postMin / 2))} min` },
+          { name: "2. Wall slides & plank hold: ribs tucked, glutes braced", dur: `${Math.max(1, postMin - Math.max(1, Math.round(postMin / 2)))} min` }
+        ]
+      },
+      {
+        id: "d1_t5",
+        title: "Sleep 7–8 hours",
+        subtitle: `${t.label} · Tick this tonight`,
+        hasDropdown: false,
+        steps: []
+      }
+    ];
+  }
+
+  const mMin = scaledMin(12, dayIdx, tierName, mode);
+  const pMin = scaledMin(10, dayIdx, tierName, mode);
+
+  return [
+    buildSingleWalkTask(`d${dayIdx + 1}_t1`, dayIdx, tierName, mode),
+    {
+      id: `d${dayIdx + 1}_t2`,
+      title: type === "A"
+        ? `Workout A — lower & push (${t.sets} sets · ${t.rest} rest)`
+        : type === "B"
+          ? `Workout B — squats & pull (${t.sets} sets · ${t.rest} rest)`
+          : type === "Cardio"
+            ? `Core & conditioning block (${t.sets} sets · ${t.rest} rest)`
+            : `Light mobility & recovery walk (${stepsLabel} steps)`,
+      subtitle: `${t.label} · Single walk: ${stepsLabel} steps · ${type === "A" || type === "B" || type === "Cardio" ? `${t.sets} sets` : "Active recovery"}`,
+      hasDropdown: true,
+      steps: type === "A"
+        ? [
+            { name: `1. Bulgarian split squats (${scaledReps(12, dayIdx, tierName, mode)} reps/leg, 3s eccentric)`, dur: `${t.sets} sets` },
+            { name: `2. Strict push-ups or incline press (${pushups} reps total)`, dur: `${t.sets} sets` },
+            { name: `3. Core hollow hold / dead bug`, dur: t.rest }
+          ]
+        : type === "B"
+          ? [
+              { name: `1. Tempo goblet / bodyweight squats (${squats} reps total)`, dur: `${t.sets} sets` },
+              { name: `2. Inverted rows / backpack rows (${scaledReps(14, dayIdx, tierName, mode)} reps/set)`, dur: `${t.sets} sets` },
+              { name: `3. Hip hinge / glute bridge hold`, dur: t.rest }
+            ]
+          : type === "Cardio"
+            ? [
+                { name: `1. Mountain climbers / plank shoulder taps`, dur: `${t.sets} sets` },
+                { name: `2. Bodyweight squats (${squats} reps total)`, dur: `${t.sets} sets` },
+                { name: `3. Rest between sets`, dur: t.rest }
+              ]
+            : [
+                { name: `1. Single walk (${stepsLabel} steps) at an easy, relaxed pace`, dur: `${stepsLabel} steps` },
+                { name: `2. Unwind tight hips and calves`, dur: `Day ${dayIdx + 1}` }
+              ]
+    },
+    {
+      id: `d${dayIdx + 1}_t3`,
+      title: `Mobility & stretching, ${mMin} min`,
+      subtitle: `${t.label} · ${mMin} min`,
+      hasDropdown: true,
+      steps: [
+        { name: "1. Hip flexor & 90/90 switches: chest tall, smooth breath", dur: `${Math.max(1, Math.round(mMin / 2))} min` },
+        { name: "2. Thoracic opener & cat-camel: slow spinal waves", dur: `${Math.max(1, mMin - Math.max(1, Math.round(mMin / 2)))} min` }
+      ]
+    },
+    {
+      id: `d${dayIdx + 1}_t4`,
+      title: `Posture routine, ${pMin} min`,
+      subtitle: `${t.label} · ${pMin} min`,
+      hasDropdown: true,
+      steps: [
+        { name: "1. Chin tucks & scapular retractions: draw shoulder blades back", dur: `${Math.max(1, Math.round(pMin / 2))} min` },
+        { name: "2. Wall slides & plank hold: ribs tucked, glutes braced", dur: `${Math.max(1, pMin - Math.max(1, Math.round(pMin / 2)))} min` }
+      ]
+    },
+    {
+      id: `d${dayIdx + 1}_t5`,
+      title: "Sleep 7–8 hours",
+      subtitle: `${t.label} · Tick this tonight`,
+      hasDropdown: false,
+      steps: []
+    }
+  ];
+}
+
+function buildDays(startDateStr, tierName, mode) {
+  const startDt = parseStartDate(startDateStr);
+  const typesCycle = ["Rest", "A", "Cardio", "B", "Cardio", "A", "Rest"];
+  const list = [];
+  for (let i = 0; i < 40; i++) {
+    const dt = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() + i);
+    const weekNum = Math.floor(i / 7) + 1;
+    const dateLabel = dt.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short", year: "numeric" }) + `, week ${weekNum}`;
+    const shortDate = dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    const t = i === 0 ? "Rest" : typesCycle[i % typesCycle.length];
+    const steps = getDailyWalkSteps(i, mode);
+    const title = i === 0
+      ? `single walk (${steps.toLocaleString()} steps) & mobility`
+      : t === "A"
+        ? `Workout A — lower & push (${steps.toLocaleString()} walk steps)`
+        : t === "B"
+          ? `Workout B — squats & pull (${steps.toLocaleString()} walk steps)`
+          : t === "Cardio"
+            ? `conditioning & single walk (${steps.toLocaleString()} steps)`
+            : `single walk (${steps.toLocaleString()} steps) & mobility`;
+    list.push({
+      dayNum: i + 1,
+      dateObj: dt,
+      dateLabel,
+      shortDate,
+      type: t,
+      walkSteps: steps,
+      title,
+      tasks: buildDayTasks(i, t, tierName, mode)
+    });
+  }
+  return list;
+}
+
+let state = {
+  dayIdx: 0,
+  tier: "Intermediate",
+  startDate: "12/13/2026",
+  startWt: 82.0,
+  goalWt: 75.0,
+  diet: "Non-veg",
+  difficultyMode: "Harder every single day",
+  completedIds: [],
+  openLists: { d1_t2: true },
+  waterByDay: {},
+  stepsByDay: {},
+  weighIns: [{ day: 1, date: "13 Dec 2026", weight: 82.0 }]
+};
+
+let DAYS = [];
+let intervalPreset = 40;
+let intervalRemaining = 40;
+let intervalHandle = null;
+
+function saveState() {
+  try { localStorage.setItem("fatLossV16State", JSON.stringify(state)); } catch (_) {}
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem("fatLossV16State") || localStorage.getItem("fatLossV15State");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = { ...state, ...parsed };
+      if (!state.waterByDay) state.waterByDay = {};
+      if (!state.stepsByDay) state.stepsByDay = {};
+    }
+  } catch (_) {}
+}
+
+function playTimerAlert() {
+  const box = document.getElementById("timerCardBox");
+  const statusEl = document.getElementById("timerStatusText");
+  box.classList.add("alert-flash");
+  statusEl.textContent = "Timer complete! Next set or stretch ready.";
+  setTimeout(() => {
+    box.classList.remove("alert-flash");
+    statusEl.textContent = "Strict rest keeps training density high · Audio + visual alert on finish";
+  }, 2400);
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.25);
+    }
+  } catch (_) {}
+}
+
+function formatClock(sec) {
+  const s = Math.max(0, sec);
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+}
+function setIntervalPreset(sec) {
+  if (intervalHandle) { clearInterval(intervalHandle); intervalHandle = null; }
+  intervalPreset = sec;
+  intervalRemaining = sec;
+  document.getElementById("intervalClock").textContent = formatClock(intervalRemaining);
+  document.getElementById("intervalStartBtn").textContent = "Start";
+}
+function toggleIntervalTimer() {
+  const btn = document.getElementById("intervalStartBtn");
+  if (intervalHandle) {
+    clearInterval(intervalHandle);
+    intervalHandle = null;
+    btn.textContent = "Start";
+    return;
+  }
+  if (intervalRemaining <= 0) intervalRemaining = intervalPreset;
+  btn.textContent = "Pause";
+  intervalHandle = setInterval(() => {
+    intervalRemaining -= 1;
+    document.getElementById("intervalClock").textContent = formatClock(intervalRemaining);
+    if (intervalRemaining <= 0) {
+      clearInterval(intervalHandle);
+      intervalHandle = null;
+      intervalRemaining = intervalPreset;
+      document.getElementById("intervalClock").textContent = formatClock(intervalRemaining);
+      btn.textContent = "Start";
+      playTimerAlert();
+    }
+  }, 1000);
+}
+function resetIntervalTimer() {
+  setIntervalPreset(intervalPreset);
+}
+
+function expandAllRoutines(open) {
+  const d = DAYS[state.dayIdx];
+  d.tasks.forEach(t => {
+    if (t.hasDropdown) state.openLists[t.id] = open;
+  });
+  saveState();
+  renderTasks();
+}
+
+function currentDayKey() {
+  return String((DAYS[state.dayIdx] && DAYS[state.dayIdx].dayNum) || 1);
+}
+function changeWater(delta) {
+  const k = currentDayKey();
+  const cur = state.waterByDay[k] || 0;
+  state.waterByDay[k] = Math.max(0, Math.min(30, cur + delta));
+  saveState();
+  renderWaterSteps();
+}
+function setStepsFromInput() {
+  const val = parseInt(document.getElementById("stepsInput").value, 10);
+  if (!isNaN(val) && val >= 0) {
+    state.stepsByDay[currentDayKey()] = val;
+    saveState();
+    renderWaterSteps();
+  }
+}
+function addSteps(amount) {
+  const k = currentDayKey();
+  const nextVal = (state.stepsByDay[k] || 0) + amount;
+  state.stepsByDay[k] = nextVal;
+  document.getElementById("stepsInput").value = nextVal;
+  saveState();
+  renderWaterSteps();
+}
+function renderWaterSteps() {
+  const d = DAYS[state.dayIdx];
+  const k = currentDayKey();
+  const g = state.waterByDay[k] || 0;
+  const s = state.stepsByDay[k] || 0;
+  document.getElementById("waterGlassesVal").textContent = g;
+  document.getElementById("waterMlVal").textContent = `(${g * 250} ml)`;
+  document.getElementById("stepsHeaderVal").textContent = `Steps on Day ${d.dayNum}: ${s.toLocaleString()} / ${d.walkSteps.toLocaleString()}`;
+  document.getElementById("nutritionGuidanceBox").innerHTML = DIET_NOTES[state.diet] || DIET_NOTES["Non-veg"];
+}
+
+function setTier(tierName) {
+  if (!TIER_META[tierName]) return;
+  state.tier = tierName;
+  document.getElementById("levelSelect").value = tierName;
+  ["Beginner", "Intermediate", "Advance"].forEach(t => {
+    const btn = document.getElementById("tier" + t);
+    if (btn) btn.classList.toggle("active", t === tierName);
+  });
+  saveState();
+  rebuildAndRender();
+}
+function updateSettings() {
+  state.startDate = document.getElementById("startDateInput").value.trim() || "12/13/2026";
+  state.diet = document.getElementById("dietSelect").value;
+  state.difficultyMode = document.getElementById("difficultyModeSelect").value;
+  state.startWt = parseFloat(document.getElementById("startWtInput").value) || 82.0;
+  state.goalWt = parseFloat(document.getElementById("goalWtInput").value) || 75.0;
+  saveState();
+  rebuildAndRender();
+}
+function saveWeighIn() {
+  const val = parseFloat(document.getElementById("weighInInput").value);
+  if (!val || val < 30 || val > 250) return;
+  const d = DAYS[state.dayIdx];
+  state.weighIns = state.weighIns.filter(w => w.day !== d.dayNum);
+  state.weighIns.push({ day: d.dayNum, date: d.shortDate, weight: Number(val.toFixed(1)) });
+  state.weighIns.sort((a, b) => a.day - b.day);
+  saveState();
+  renderWeighIns();
+  renderWeightChart();
+}
+function restartCycle(mode) {
+  state.dayIdx = mode === "tomorrow" ? 1 : 0;
+  state.completedIds = [];
+  saveState();
+  rebuildAndRender();
+}
+function resetAllData() {
+  state = {
+    dayIdx: 0,
+    tier: "Intermediate",
+    startDate: "12/13/2026",
+    startWt: 82.0,
+    goalWt: 75.0,
+    diet: "Non-veg",
+    difficultyMode: "Harder every single day",
+    completedIds: [],
+    openLists: { d1_t2: true },
+    waterByDay: {},
+    stepsByDay: {},
+    weighIns: [{ day: 1, date: "13 Dec 2026", weight: 82.0 }]
+  };
+  try {
+    localStorage.removeItem("fatLossV16State");
+    localStorage.removeItem("fatLossV15State");
+  } catch (_) {}
+  document.getElementById("startDateInput").value = "12/13/2026";
+  document.getElementById("dietSelect").value = "Non-veg";
+  document.getElementById("difficultyModeSelect").value = "Harder every single day";
+  document.getElementById("startWtInput").value = "82";
+  document.getElementById("goalWtInput").value = "75";
+  document.getElementById("weighInInput").value = "";
+  document.getElementById("stepsInput").value = "";
+  document.getElementById("levelSelect").value = "Intermediate";
+  setTier("Intermediate");
+}
+function selectDay(idx) {
+  state.dayIdx = Math.max(0, Math.min(DAYS.length - 1, idx));
+  document.getElementById("stepsInput").value = state.stepsByDay[currentDayKey()] || "";
+  saveState();
+  renderAll();
+}
+function jumpToToday() {
+  const now = new Date();
+  const start = parseStartDate(state.startDate);
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const startMidnight = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+  const diffDays = Math.floor((todayMidnight - startMidnight) / 86400000);
+  const noteEl = document.getElementById("dateStatusNote");
+  if (diffDays < 0) {
+    selectDay(0);
+    noteEl.textContent = `Today (${todayMidnight.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" })}) is ${Math.abs(diffDays)} day(s) before Day 1 (${startMidnight.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}) — showing Day 1.`;
+  } else if (diffDays >= DAYS.length) {
+    selectDay(DAYS.length - 1);
+    noteEl.textContent = `Today is past Day 40 — showing Day 40.`;
+  } else {
+    selectDay(diffDays);
+    noteEl.textContent = `Jumped to today's plan: Day ${diffDays + 1} (${todayMidnight.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" })}).`;
+  }
+}
+function stepDay(delta) { selectDay(state.dayIdx + delta); }
+
+function toggleTaskDone(taskId) {
+  const idx = state.completedIds.indexOf(taskId);
+  if (idx >= 0) state.completedIds.splice(idx, 1);
+  else state.completedIds.push(taskId);
+  saveState();
+  renderAll();
+}
+function toggleSubList(taskId) {
+  state.openLists[taskId] = !state.openLists[taskId];
+  saveState();
+  renderTasks();
+}
+
+function renderWeighIns() {
+  const latestObj = state.weighIns[state.weighIns.length - 1] || { weight: state.startWt };
+  const diff = (state.startWt - latestObj.weight).toFixed(1);
+  document.getElementById("latestWeightSummary").textContent = `Latest: ${latestObj.weight.toFixed(1)} kg (${diff} kg cut)`;
+  const box = document.getElementById("weighInHistoryBox");
+  box.innerHTML = [...state.weighIns].reverse().slice(0, 5).map(w => `
+    <div class="weight-row">
+      <span><strong>Day ${w.day}</strong> (${w.date})</span>
+      <span style="font-weight:800; color:#7dd3fc;">${w.weight.toFixed(1)} kg</span>
+    </div>
+  `).join("");
+}
+
+function renderWeightChart() {
+  const canvas = document.getElementById("weightChartCanvas");
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(240, Math.floor(rect.width)), h = Math.max(140, Math.floor(rect.height));
+  if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+  const ctx = canvas.getContext("2d");
+  ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+
+  const minVal = Math.min(state.goalWt - 1.0, 74.0);
+  const maxVal = Math.max(state.startWt + 1.0, 83.0);
+  const padL = 42, padR = 16, padT = 14, padB = 26;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const yFor = (val) => padT + plotH * (1 - (val - minVal) / (maxVal - minVal));
+  const xForDay = (day) => padL + plotW * ((day - 1) / 39);
+
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+  ctx.fillStyle = "#9aa7bd";
+  ctx.font = "11px sans-serif";
+  for (let i = 0; i <= 4; i++) {
+    const val = maxVal - (maxVal - minVal) * (i / 4);
+    const y = yFor(val);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+    ctx.fillText(val.toFixed(1), 4, y + 4);
+  }
+  [1, 10, 20, 30, 40].forEach(d => {
+    ctx.fillText("D" + d, xForDay(d) - 8, h - 7);
+  });
+
+  ctx.save();
+  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(xForDay(1), yFor(state.startWt));
+  ctx.lineTo(xForDay(40), yFor(state.goalWt));
+  ctx.stroke();
+  ctx.restore();
+
+  if (state.weighIns.length > 0) {
+    ctx.strokeStyle = "#ef4444";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    state.weighIns.forEach((pt, idx) => {
+      const px = xForDay(pt.day), py = yFor(pt.weight);
+      if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    state.weighIns.forEach(pt => {
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath(); ctx.arc(xForDay(pt.day), yFor(pt.weight), 3.8, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+  ctx.restore();
+}
+
+function renderTasks() {
+  const d = DAYS[state.dayIdx];
+  const tMeta = TIER_META[state.tier] || TIER_META.Intermediate;
+  const stepsStr = d.walkSteps.toLocaleString();
+  const cutDiff = (state.goalWt - state.startWt).toFixed(1);
+  const targetDayWt = (state.startWt + (state.goalWt - state.startWt) * (state.dayIdx / 39)).toFixed(1);
+
+  document.getElementById("dayBadge").textContent = `Day ${d.dayNum} of 40`;
+  document.getElementById("rampBadge").textContent = `${state.difficultyMode === "Weekly progressive ramp" ? "Weekly +1,750 Steps" : "Realistic +250 Steps / Day"} · ${tMeta.label}`;
+  document.getElementById("loadBadge").textContent = `${tMeta.baseBadge} · ${stepsStr} steps`;
+  document.getElementById("cutBadge").textContent = `Cut: ${cutDiff} kg`;
+  document.getElementById("targetRangeLabel").textContent = `Target: ${state.startWt.toFixed(1)} kg → ${state.goalWt.toFixed(1)} kg (${cutDiff} kg)`;
+  document.getElementById("weightHeading").textContent = `Weight Progress (${state.startWt.toFixed(1)} kg → ${state.goalWt.toFixed(1)} kg)`;
+  document.getElementById("planTargetDayVal").textContent = `Plan target Day ${d.dayNum}: ${targetDayWt} kg`;
+  document.getElementById("capBarStatus").textContent = `Cap · Day ${d.dayNum} (${tMeta.label}) — Cap v16 online (${stepsStr} steps · +250/day)`;
+
+  const restPrefix = d.type === "Rest" ? `Rest day (${tMeta.label}): ` : `Day ${d.dayNum} (${tMeta.label}): `;
+  document.getElementById("dayTitle").textContent = restPrefix + d.title;
+  document.getElementById("daySubline").textContent = `${d.dateLabel} · 1,650 kcal · 155 g protein · Single walk: ${stepsStr} steps · ${state.diet}`;
+
+  document.getElementById("doTodayTitle").textContent = `Do today — Day ${d.dayNum} (${d.type})`;
+  document.getElementById("doTodaySubtitle").textContent = `${tMeta.label} · ${stepsStr} walk steps · ${Math.abs(Number(cutDiff)).toFixed(1)} kg cut`;
+
+  const doneCount = d.tasks.filter(t => state.completedIds.includes(t.id)).length;
+  const pct = d.tasks.length ? Math.round((doneCount / d.tasks.length) * 100) : 0;
+  document.getElementById("todayProgressText").textContent = `Today's progress: ${pct}%`;
+  document.getElementById("progressBar").style.width = pct + "%";
+
+  const nextTask = d.tasks.find(t => !state.completedIds.includes(t.id));
+  document.getElementById("nextUpText").textContent = nextTask ? `Next: ${nextTask.title}` : "All tasks completed for today!";
+
+  const tasksBox = document.getElementById("tasksBox");
+  tasksBox.innerHTML = d.tasks.map(t => {
+    const isDone = state.completedIds.includes(t.id);
+    const isOpen = !!state.openLists[t.id];
+    const btnLabel = isOpen ? "Hide list ▲" : "What to do ▼";
+    const stepsHtml = t.steps && t.steps.length
+      ? `<div class="sub-list ${isOpen ? "open" : ""}">${t.steps.map(s => `<div class="sub-step"><span>${s.name}</span><span class="sub-dur">${s.dur}</span></div>`).join("")}</div>`
+      : "";
+    return `
+      <div class="task-card">
+        <div class="task-top">
+          <div class="row" style="align-items:flex-start;">
+            <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleTaskDone('${t.id}')" style="width:17px;height:17px;margin-top:2px;cursor:pointer;">
+            <div>
+              <div class="task-title ${isDone ? "done" : ""}">${t.title}</div>
+              <div class="task-sub">${t.subtitle}</div>
+            </div>
+          </div>
+          ${t.hasDropdown ? `<button class="small" onclick="toggleSubList('${t.id}')">${btnLabel}</button>` : ""}
+        </div>
+        ${stepsHtml}
+      </div>
+    `;
+  }).join("");
+}
+
+function renderCalendar() {
+  const box = document.getElementById("calendarBox");
+  const dows = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const dayByYMD = {};
+  DAYS.forEach((dObj, idx) => {
+    const key = `${dObj.dateObj.getFullYear()}-${dObj.dateObj.getMonth()}-${dObj.dateObj.getDate()}`;
+    dayByYMD[key] = { dObj, idx };
+  });
+
+  const firstDt = DAYS[0].dateObj;
+  const lastDt = DAYS[DAYS.length - 1].dateObj;
+  const monthsToShow = [];
+  let cursor = new Date(firstDt.getFullYear(), firstDt.getMonth(), 1);
+  const endMonth = new Date(lastDt.getFullYear(), lastDt.getMonth(), 1);
+  while (cursor <= endMonth) {
+    monthsToShow.push(new Date(cursor.getFullYear(), cursor.getMonth(), 1));
+    cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
+  }
+  document.getElementById("calendarRangeLabel").textContent = monthsToShow.length > 1
+    ? `${monthsToShow[0].toLocaleDateString("en-GB", { month: "short", year: "numeric" })} – ${monthsToShow[monthsToShow.length - 1].toLocaleDateString("en-GB", { month: "short", year: "numeric" })}`
+    : monthsToShow[0].toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+
+  box.innerHTML = monthsToShow.map(mDt => {
+    const yr = mDt.getFullYear();
+    const mo = mDt.getMonth();
+    const label = mDt.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    const daysInMonth = new Date(yr, mo + 1, 0).getDate();
+    const firstDow = (new Date(yr, mo, 1).getDay() + 6) % 7;
+
+    let h = `<div><div style="font-weight:700;font-size:0.86rem;">${label}</div><div class="cal-grid">`;
+    h += dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+    for (let pad = 0; pad < firstDow; pad++) {
+      h += `<div class="cal-day empty">·</div>`;
+    }
+    for (let num = 1; num <= daysInMonth; num++) {
+      const hit = dayByYMD[`${yr}-${mo}-${num}`];
+      if (hit) {
+        const { dObj, idx } = hit;
+        const sel = idx === state.dayIdx ? "selected" : "";
+        const done = dObj.tasks.every(tk => state.completedIds.includes(tk.id)) ? "done" : "";
+        h += `<div class="cal-day ${sel} ${done}" onclick="selectDay(${idx})">${num}<span class="cal-tag">${dObj.type}</span></div>`;
+      } else {
+        h += `<div class="cal-day empty">${num}</div>`;
+      }
+    }
+    h += `</div></div>`;
+    return h;
+  }).join("");
+}
+
+function syncInputsFromState() {
+  document.getElementById("startDateInput").value = state.startDate;
+  document.getElementById("dietSelect").value = state.diet;
+  document.getElementById("difficultyModeSelect").value = state.difficultyMode;
+  document.getElementById("startWtInput").value = state.startWt;
+  document.getElementById("goalWtInput").value = state.goalWt;
+  document.getElementById("levelSelect").value = state.tier;
+  ["Beginner", "Intermediate", "Advance"].forEach(t => {
+    const btn = document.getElementById("tier" + t);
+    if (btn) btn.classList.toggle("active", t === state.tier);
+  });
+  document.getElementById("stepsInput").value = state.stepsByDay[currentDayKey()] || "";
+}
+
+function rebuildAndRender() {
+  DAYS = buildDays(state.startDate, state.tier, state.difficultyMode);
+  state.dayIdx = Math.max(0, Math.min(DAYS.length - 1, state.dayIdx));
+  renderAll();
+}
+
+function renderAll() {
+  renderTasks();
+  renderCalendar();
+  renderWaterSteps();
+  renderWeighIns();
+  renderWeightChart();
+}
+
+loadState();
+DAYS = buildDays(state.startDate, state.tier, state.difficultyMode);
+syncInputsFromState();
+renderAll();
+</script>
+</body>
+</html>
